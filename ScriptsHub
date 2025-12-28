@@ -1,0 +1,94 @@
+-- TP Forward UI
+-- Credits: AuraXD (@ImNotReaLclcc)
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+
+-- UI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "TPForwardUI"
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+
+local Frame = Instance.new("Frame")
+Frame.Parent = ScreenGui
+Frame.Size = UDim2.new(0, 220, 0, 90)
+Frame.Position = UDim2.new(0.4, 0, 0.4, 0)
+Frame.Active = true
+Frame.Draggable = true
+Frame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+
+-- Frame Corner
+local UICorner = Instance.new("UICorner", Frame)
+UICorner.CornerRadius = UDim.new(0, 14)
+
+-- Frame Stroke
+local UIStroke = Instance.new("UIStroke", Frame)
+UIStroke.Thickness = 2
+UIStroke.Color = Color3.fromRGB(255, 105, 180)
+
+-- Frame Gradient (MOV → ROZ)
+local FrameGradient = Instance.new("UIGradient", Frame)
+FrameGradient.Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(138, 43, 226)), -- Mov
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 105, 180)) -- Roz
+}
+
+-- Button
+local Button = Instance.new("TextButton")
+Button.Parent = Frame
+Button.Size = UDim2.new(0, 180, 0, 40)
+Button.Position = UDim2.new(0.5, -90, 0.15, 0)
+Button.Text = "TP Forward"
+Button.Font = Enum.Font.GothamBold
+Button.TextSize = 16
+Button.TextColor3 = Color3.fromRGB(255, 255, 255)
+Button.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+
+-- Button Corner
+local ButtonCorner = Instance.new("UICorner", Button)
+ButtonCorner.CornerRadius = UDim.new(0, 12)
+
+-- Button Gradient (MOV → ROZ)
+local ButtonGradient = Instance.new("UIGradient", Button)
+ButtonGradient.Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(186, 85, 211)), -- Mov deschis
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 20, 147)) -- Roz intens
+}
+
+-- Credits
+local Credits = Instance.new("TextLabel")
+Credits.Parent = Frame
+Credits.Size = UDim2.new(1, 0, 0, 20)
+Credits.Position = UDim2.new(0, 0, 0.65, 0)
+Credits.BackgroundTransparency = 1
+Credits.Text = "Made by AuraXD (@ImNotReaLclcc)"
+Credits.Font = Enum.Font.Gotham
+Credits.TextSize = 11
+Credits.TextColor3 = Color3.fromRGB(235, 235, 235)
+
+-- Button Function
+Button.MouseButton1Click:Connect(function()
+	local character = player.Character
+	if not character then return end
+
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if not humanoid or not root then return end
+
+	-- Jump
+	humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+
+	-- Spin 720°
+	local spinTween = TweenService:Create(
+		root,
+		TweenInfo.new(0.6, Enum.EasingStyle.Linear),
+		{CFrame = root.CFrame * CFrame.Angles(0, math.rad(720), 0)}
+	)
+	spinTween:Play()
+
+	-- TP 12 studs forward
+	task.wait(0.1)
+	root.CFrame = root.CFrame + (root.CFrame.LookVector * 12)
+end)
